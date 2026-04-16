@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportWear - Playeras Deportivas Bolivia</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; color: #222; background: #f4f4f4; }
+
+  /* HEADER */
+  header {
+    background: #1a1a2e;
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+  .logo span { color: #f0a500; }
+  nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: #f0a500; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    color: #fff;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(240,165,0,0.15);
+    color: #f0a500;
+    border: 1px solid rgba(240,165,0,0.4);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+  }
+  .hero h1 { font-size: 42px; font-weight: bold; line-height: 1.2; margin-bottom: 1rem; }
+  .hero h1 span { color: #f0a500; }
+  .hero p { font-size: 17px; color: #aabbc0; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .btn-hero {
+    background: #f0a500;
+    color: #1a1a2e;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-hero:hover { background: #ffb820; transform: scale(1.03); }
+
+  /* SECCIONES */
+  section { padding: 3rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-title { text-align: center; font-size: 26px; font-weight: bold; margin-bottom: 0.4rem; }
+  .section-sub { text-align: center; color: #666; margin-bottom: 2.5rem; font-size: 15px; }
+
+  /* PRODUCTOS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .product-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .product-img {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+  }
+  .product-info { padding: 1rem 1.25rem 1.25rem; }
+  .product-tag {
+    display: inline-block;
+    font-size: 11px;
+    background: #e8f4fd;
+    color: #1565c0;
+    border-radius: 8px;
+    padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+  .product-name { font-size: 16px; font-weight: bold; margin-bottom: 4px; }
+  .product-desc { font-size: 13px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+  .product-footer { display: flex; justify-content: space-between; align-items: center; }
+  .product-price { font-size: 20px; font-weight: bold; color: #e07b00; }
+  .btn-pedir {
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-pedir:hover { background: #0f3460; }
+
+  /* CARACTERISTICAS */
+  .features {
+    background: #f0f0f0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+  }
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .feature { text-align: center; }
+  .feature-icon { font-size: 32px; margin-bottom: 0.5rem; }
+  .feature h3 { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+  .feature p { font-size: 13px; color: #666; }
+
+  /* TESTIMONIOS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .testimonial {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .stars { color: #f0a500; font-size: 14px; margin-bottom: 8px; }
+  .testimonial p { font-size: 14px; color: #555; margin-bottom: 10px; line-height: 1.6; }
+  .testimonial-author { font-size: 13px; font-weight: bold; color: #333; }
+
+  /* CTA WHATSAPP */
+  .cta-section {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+    margin: 2rem 2rem 3rem;
+  }
+  .cta-section h2 { font-size: 28px; font-weight: bold; margin-bottom: 0.5rem; }
+  .cta-section p { color: #aabbc0; margin-bottom: 2rem; font-size: 16px; }
+
+  /* BOTON WHATSAPP */
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
+  }
+  .whatsapp-btn:hover { background: #1ebe5d; transform: scale(1.04); }
+
+  /* BOTON FLOTANTE */
+  .float-whatsapp {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #25d366;
+    border: none;
+    border-radius: 50%;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    transition: transform 0.2s;
+    z-index: 999;
+    text-decoration: none;
+  }
+  .float-whatsapp:hover { transform: scale(1.1); }
+
+  /* FOOTER */
+  footer {
+    background: #1a1a2e;
+    color: #aabbc0;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 13px;
+  }
+  footer span { color: #f0a500; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 500;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+  }
+  .modal h3 { font-size: 20px; font-weight: bold; margin-bottom: 0.5rem; color: #1a1a2e; }
+  .modal p { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+  .modal label { font-size: 13px; color: #555; display: block; margin-bottom: 4px; }
+  .modal input, .modal select, .modal textarea {
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #f9f9f9;
+    color: #222;
+    font-family: Arial, sans-serif;
+  }
+  .modal input:focus, .modal select:focus, .modal textarea:focus {
+    outline: none;
+    border-color: #25d366;
+  }
+  .modal textarea { height: 80px; resize: none; }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: none; border: none;
+    font-size: 24px; cursor: pointer;
+    color: #999;
+  }
+  .modal-close:hover { color: #333; }
+  .modal-send {
+    width: 100%;
+    background: #25d366;
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s;
+    font-family: Arial, sans-serif;
+  }
+  .modal-send:hover { background: #1ebe5d; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    nav { display: none; }
+    .cta-section { margin: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">SPORT<span>WEAR</span></div>
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">&#x1F4E6; Envíos a toda Bolivia</div>
+  <h1>Playeras deportivas<br>de <span>alta calidad</span></h1>
+  <p>Estilo, comodidad y rendimiento para cada deporte y cada momento.</p>
+  <a href="#productos" class="btn-hero">Ver catálogo</a>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="section-title">Nuestras playeras</div>
+  <div class="section-sub">Diseños exclusivos para cada deporte</div>
+  <div class="products-grid" id="productosGrid"></div>
+</section>
+
+<!-- CARACTERÍSTICAS -->
+<div class="features">
+  <div class="features-inner">
+    <div class="feature">
+      <div class="feature-icon">🏅</div>
+      <h3>Calidad premium</h3>
+      <p>Telas transpirables y duraderas para el máximo rendimiento.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🎨</div>
+      <h3>Diseños exclusivos</h3>
+      <p>Modelos únicos para equipos, clubes e individuales.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🚚</div>
+      <h3>Envío rápido</h3>
+      <p>Entrega en toda Bolivia, rápido y seguro.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💬</div>
+      <h3>Atención directa</h3>
+      <p>Pedidos por WhatsApp, sin complicaciones.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<section id="nosotros">
+  <div class="section-title">Lo que dicen nuestros clientes</div>
+  <div class="section-sub">Más de 500 clientes satisfechos en Bolivia</div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>Excelente calidad, la playera me llegó en perfectas condiciones y el diseño es increíble.</p>
+      <div class="testimonial-author">— Carlos M., Santa Cruz</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>Pedí uniformes para todo mi equipo de fútbol y quedaron perfectos. Muy buen precio.</p>
+      <div class="testimonial-author">— Daniela R., Cochabamba</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>Atención rápida por WhatsApp, me asesoraron muy bien. 100% recomendado.</p>
+      <div class="testimonial-author">— Andrés V., Sucre</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA WHATSAPP -->
+<div class="cta-section" id="contacto">
+  <h2>¿Listo para tu pedido?</h2>
+  <p>Escríbenos por WhatsApp y te atendemos de inmediato</p>
+  <button class="whatsapp-btn" onclick="abrirModal(null)">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Enviar pedido por WhatsApp
+  </button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>SportWear Bolivia</span> &nbsp;·&nbsp; Cel: <span>67605117</span> &nbsp;·&nbsp; Hecho con pasión por el deporte ⚽</p>
+</footer>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="#" class="float-whatsapp" onclick="event.preventDefault(); abrirModal(null)" title="Pedir por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- MODAL DE PEDIDO -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="cerrarModal()">×</button>
+    <h3>Hacer un pedido 👕</h3>
+    <p>Completa el formulario y te contactamos por WhatsApp al <strong>67605117</strong></p>
+
+    <label>Tu nombre</label>
+    <input type="text" id="clienteNombre" placeholder="Ej: Juan Pérez">
+
+    <label>Playera seleccionada</label>
+    <select id="productoSel">
+      <option value="">— Elige una playera —</option>
+      <option>Playera Fútbol Pro — Bs. 120</option>
+      <option>Playera Running Ultra — Bs. 95</option>
+      <option>Playera Basketball Elite — Bs. 110</option>
+      <option>Playera Gym Performance — Bs. 85</option>
+      <option>Playera Ciclismo Aero — Bs. 130</option>
+      <option>Playera Tennis Classic — Bs. 100</option>
+    </select>
+
+    <label>Talla</label>
+    <select id="talla">
+      <option>S</option>
+      <option>M</option>
+      <option selected>L</option>
+      <option>XL</option>
+      <option>XXL</option>
+    </select>
+
+    <label>Cantidad</label>
+    <input type="number" id="cantidad" min="1" value="1">
+
+    <label>Nota adicional (color, personalización, etc.)</label>
+    <textarea id="nota" placeholder="Ej: Quisiera en color azul con número 10..."></textarea>
+
+    <button class="modal-send" onclick="enviarPedido()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Enviar por WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+  // =============================================
+  // DATOS DE PRODUCTOS
+  // =============================================
+  var productos = [
+    { nombre: "Playera Fútbol Pro",      desc: "Tela dry-fit, transpirable, ideal para partidos y entrenamientos.", precio: "Bs. 120", emoji: "⚽", tag: "Fútbol",    bg: "#e8f4fd" },
+    { nombre: "Playera Running Ultra",   desc: "Ligera y ergonómica, perfecta para correr largas distancias.",       precio: "Bs. 95",  emoji: "🏃", tag: "Running",   bg: "#fef3e2" },
+    { nombre: "Playera Basketball Elite",desc: "Amplio rango de movimiento y tejido resistente al sudor.",           precio: "Bs. 110", emoji: "🏀", tag: "Basketball", bg: "#e8fdf0" },
+    { nombre: "Playera Gym Performance", desc: "Compresión suave, diseño moderno para cualquier rutina.",            precio: "Bs. 85",  emoji: "💪", tag: "Gym",        bg: "#fdeaea" },
+    { nombre: "Playera Ciclismo Aero",   desc: "Corte aerodinámico, bolsillos traseros, alto rendimiento.",         precio: "Bs. 130", emoji: "🚴", tag: "Ciclismo",   bg: "#ede8fd" },
+    { nombre: "Playera Tennis Classic",  desc: "Diseño clásico de alto rendimiento con tejido anti-UV.",            precio: "Bs. 100", emoji: "🎾", tag: "Tennis",     bg: "#fdf0e8" }
+  ];
+
+  // =============================================
+  // GENERAR TARJETAS DE PRODUCTOS
+  // =============================================
+  var grid = document.getElementById("productosGrid");
+  productos.forEach(function(p) {
+    var card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML =
+      '<div class="product-img" style="background:' + p.bg + '">' + p.emoji + '</div>' +
+      '<div class="product-info">' +
+        '<div class="product-tag">' + p.tag + '</div>' +
+        '<div class="product-name">' + p.nombre + '</div>' +
+        '<div class="product-desc">' + p.desc + '</div>' +
+        '<div class="product-footer">' +
+          '<span class="product-price">' + p.precio + '</span>' +
+          '<button class="btn-pedir" onclick="abrirModal(\'' + p.nombre + ' — ' + p.precio + '\')">Pedir ahora</button>' +
+        '</div>' +
+      '</div>';
+    grid.appendChild(card);
+  });
+
+  // =============================================
+  // ABRIR MODAL
+  // =============================================
+  function abrirModal(producto) {
+    document.getElementById("modalOverlay").classList.add("open");
+    if (producto) {
+      var sel = document.getElementById("productoSel");
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === producto) {
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+    }
+  }
+
+  // =============================================
+  // CERRAR MODAL
+  // =============================================
+  function cerrarModal() {
+    document.getElementById("modalOverlay").classList.remove("open");
+  }
+
+  // Cerrar modal al hacer clic fuera
+  document.getElementById("modalOverlay").addEventListener("click", function(e) {
+    if (e.target === this) cerrarModal();
+  });
+
+  // Cerrar modal con tecla Escape
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") cerrarModal();
+  });
+
+  // =============================================
+  // ENVIAR PEDIDO POR WHATSAPP
+  // Número: 67605117 (Bolivia +591)
+  // =============================================
+  function enviarPedido() {
+    var nombre   = document.getElementById("clienteNombre").value.trim();
+    var producto = document.getElementById("productoSel").value;
+    var talla    = document.getElementById("talla").value;
+    var cantidad = document.getElementById("cantidad").value;
+    var nota     = document.getElementById("nota").value.trim();
+
+    if (!nombre) {
+      alert("Por favor escribe tu nombre.");
+      return;
+    }
+    if (!producto) {
+      alert("Por favor selecciona una playera.");
+      return;
+    }
+
+    var msg = "Hola! Quiero hacer un pedido 👕\n\n";
+    msg += "*Nombre:* " + nombre + "\n";
+    msg += "*Producto:* " + producto + "\n";
+    msg += "*Talla:* " + talla + "\n";
+    msg += "*Cantidad:* " + cantidad + "\n";
+    if (nota) msg += "*Nota:* " + nota + "\n";
+    msg += "\n¡Gracias!";
+
+    // Número de WhatsApp con código de país Bolivia (+591)
+    var url = "https://wa.me/59167605117?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+    cerrarModal();
+  }
+</script>
+
+</body>
+</html>
